@@ -1,0 +1,5 @@
+Key,Item Type,Publication Year,Author,Title,Publication Title,DOI,Abstract Note,Manual Tags
+ABCD1234,journalArticle,2018,"Smith, A",Effect of vitamin D on falls: a randomised trial,BMJ,10.1136/bmj.k1,"We randomised 500 adults, aged 70+, to vitamin D or placebo.",falls; vitamin D
+EFGH5678,journalArticle,2017,"Lee, B",Gesundheitsförderung für ältere Menschen – Übersicht,Gesundheitswesen,,,
+
+IJKL9012,journalArticle,2016,"Ng, C","=HYPERLINK(""http://x"",""click"")",Lancet,10.1016/x,"-0.5 mean difference; +3 points",

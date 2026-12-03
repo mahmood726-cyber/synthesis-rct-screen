@@ -1,0 +1,7 @@
+# CPU wheel: install torch from https://download.pytorch.org/whl/cpu first.
+torch>=2.6
+transformers>=4.49  # v5-compatible: explicit pair layout (no prepare_for_model)
+numpy>=1.26
+scikit-learn>=1.4
+onnx>=1.17
+onnxruntime>=1.20

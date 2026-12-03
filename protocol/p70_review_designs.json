@@ -1,0 +1,2282 @@
+{
+ "rule": "non_randomised iff SELECTION CRITERIA matches NON_RCT; else rct_quasi iff it matches QUASI; else rct_only; unknown iff no SELECTION CRITERIA text. Gate 1 scope = every design except non_randomised (quasi-RCTs must be kept by an RCT screener; unknown stays in, fail-closed).",
+ "source": "criteria_verbatim.jsonl SELECTION CRITERIA (local only; labels+matched terms here, no text)",
+ "reviews": {
+  "p70:CD000028": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD000143": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD000219": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD000478": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD000547": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001072": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD001155": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD001321": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD001396": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001431": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001533": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001552": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001703": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001797": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD001837": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD001909": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD001920": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002042": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002052": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD002112": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD002115": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD002122": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002203": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002243": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002290": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD002303": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD002971": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD003129": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003214": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD003216": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003218": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003331": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003333": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003357": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003376": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003414": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003429": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomized"
+   ]
+  },
+  "p70:CD003451": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003477": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003511": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD003519": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD003594": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD003598": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD003743": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD003774": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD003833": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD003962": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD004184": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004307": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004372": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004376": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004406": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004417": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004508": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004661": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004667": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004703": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD004736": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD004762": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004871": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD004904": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD004925": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD004953": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD004992": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD005133": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD005187": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD005343": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD005495": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD005566": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD005582": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD005595": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD005951": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006023": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD006027": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD006124": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006140": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006182": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006185": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006214": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006257": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006273": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006404": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006475": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006515": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006536": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006606": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006632": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "non-randomized"
+   ]
+  },
+  "p70:CD006689": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006712": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006714": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006742": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006839": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD006913": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006919": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD006942": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD006982": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007024": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007026": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007079": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007110": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007130": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007156": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007310": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007374": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007388": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007491": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007569": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007572": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007639": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007674": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007693": {
+   "design": "non_randomised",
+   "matched": [
+    "case-control",
+    "cohort",
+    "cross-sectional",
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007784": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD007809": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007837": {
+   "design": "non_randomised",
+   "matched": [
+    "observational"
+   ]
+  },
+  "p70:CD007859": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007872": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD007895": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD007896": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008063": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008145": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "interrupted time series",
+    "non-randomised"
+   ]
+  },
+  "p70:CD008165": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008176": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008237": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD008309": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD008349": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD008469": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008493": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008552": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008564": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008628": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD008688": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008709": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD008771": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008858": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD008873": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD008879": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008940": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD008973": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD008995": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009022": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009102": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rct"
+   ]
+  },
+  "p70:CD009235": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD009244": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009252": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD009298": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD009362": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009417": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009508": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD009531": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009535": {
+   "design": "non_randomised",
+   "matched": [
+    "nrsis"
+   ]
+  },
+  "p70:CD009609": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD009679": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD009730": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009749": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009752": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009788": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD009945": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010001": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010136": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010145": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD010163": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010189": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010216": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010290": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD010333": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD010441": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD010533": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010583": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD010779": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010856": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD010861": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD010966": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011039": {
+   "design": "non_randomised",
+   "matched": [
+    "observational",
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD011044": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011060": {
+   "design": "non_randomised",
+   "matched": [
+    "cohort",
+    "quasi-randomized"
+   ]
+  },
+  "p70:CD011120": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "interrupted time series",
+    "non-randomised",
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011192": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD011197": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011204": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011218": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011305": {
+   "design": "non_randomised",
+   "matched": [
+    "nrs"
+   ]
+  },
+  "p70:CD011330": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011381": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011468": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011535": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD011575": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011600": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011624": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011626": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011627": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011670": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011671": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011689": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD011762": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011778": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011793": {
+   "design": "non_randomised",
+   "matched": [
+    "case-control",
+    "cohort"
+   ]
+  },
+  "p70:CD011800": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011806": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011841": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011851": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011858": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised",
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD011866": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD011885": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012067": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012079": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012152": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD012170": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012178": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD012186": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012214": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012265": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012268": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012335": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD012397": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012426": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD012429": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012445": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD012503": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD012532": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012570": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012572": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012586": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012594": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "interrupted time series",
+    "non-randomised"
+   ]
+  },
+  "p70:CD012609": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012623": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012635": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012642": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD012693": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012712": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD012718": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012757": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012850": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012886": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD012891": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012905": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012925": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised"
+   ]
+  },
+  "p70:CD012942": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012967": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012993": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD012997": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013023": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013038": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013042": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013051": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013052": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013053": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013054": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013055": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013056": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013057": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013059": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013071": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013078": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013105": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013111": {
+   "design": "non_randomised",
+   "matched": [
+    "cohort",
+    "non-randomised",
+    "nrs",
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013158": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013166": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013197": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013232": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomized"
+   ]
+  },
+  "p70:CD013255": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013278": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013284": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013294": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013295": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013303": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013329": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "interrupted time series",
+    "non-randomised"
+   ]
+  },
+  "p70:CD013331": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013332": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013342": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013344": {
+   "design": "non_randomised",
+   "matched": [
+    "cohort"
+   ]
+  },
+  "p70:CD013353": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013355": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013358": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013366": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013377": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013396": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013408": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013414": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013421": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013425": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013429": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013445": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013456": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013462": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013468": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013474": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised"
+   ]
+  },
+  "p70:CD013476": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013508": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013539": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013541": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013561": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013571": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013590": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomized"
+   ]
+  },
+  "p70:CD013591": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013595": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013613": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013614": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013631": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013643": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013672": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013707": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013715": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013719": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013726": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013729": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013731": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013745": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013748": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013757": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013758": {
+   "design": "non_randomised",
+   "matched": [
+    "observational",
+    "quasi-randomized"
+   ]
+  },
+  "p70:CD013763": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013764": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013773": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013774": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomized"
+   ]
+  },
+  "p70:CD013781": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013789": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised"
+   ]
+  },
+  "p70:CD013800": {
+   "design": "non_randomised",
+   "matched": [
+    "nrsis"
+   ]
+  },
+  "p70:CD013801": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013810": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013816": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013821": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013822": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013823": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD013827": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013830": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013834": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013835": {
+   "design": "non_randomised",
+   "matched": [
+    "prognostic"
+   ]
+  },
+  "p70:CD013844": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD013853": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD013857": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD013874": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised",
+    "nrsis"
+   ]
+  },
+  "p70:CD013875": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014040": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014089": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014145": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014160": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014300": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014428": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014497": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014541": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014544": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014573": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014574": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014580": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014585": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014594": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014617": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014623": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014624": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014666": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014678": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014687": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014688": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014713": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014722": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014736": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014741": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014755": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014758": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014762": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014763": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014769": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014785": {
+   "design": "non_randomised",
+   "matched": [
+    "cohort",
+    "controlled before"
+   ]
+  },
+  "p70:CD014792": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014802": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014803": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014811": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014820": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014833": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014844": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014845": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before",
+    "interrupted time series",
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014852": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014855": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014861": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014869": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014871": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised",
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014872": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014889": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014891": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014914": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014920": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014923": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014932": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014935": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014937": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD014941": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014944": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014959": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014960": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014964": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014965": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD014966": {
+   "design": "non_randomised",
+   "matched": [
+    "case-control",
+    "cohort",
+    "cross-sectional"
+   ]
+  },
+  "p70:CD014967": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD014999": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015003": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015014": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015033": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015038": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015040": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015042": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015046": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015060": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised",
+    "nrsis"
+   ]
+  },
+  "p70:CD015064": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015066": {
+   "design": "non_randomised",
+   "matched": [
+    "controlled before"
+   ]
+  },
+  "p70:CD015083": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015084": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015087": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015101": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015112": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomised"
+   ]
+  },
+  "p70:CD015120": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015122": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015123": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015124": {
+   "design": "non_randomised",
+   "matched": [
+    "cohort",
+    "prognosis",
+    "prognostic"
+   ]
+  },
+  "p70:CD015134": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015140": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015145": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015158": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015160": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015192": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015213": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-experimental"
+   ]
+  },
+  "p70:CD015215": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015219": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015229": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015252": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015254": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015255": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015284": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015313": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015314": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015326": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015328": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015330": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015331": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015332": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015350": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015373": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015383": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015387": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015395": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015432": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015443": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015448": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015462": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015476": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015495": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015514": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015517": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015518": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015519": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015520": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015524": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015526": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015530": {
+   "design": "non_randomised",
+   "matched": [
+    "nrsis"
+   ]
+  },
+  "p70:CD015532": {
+   "design": "non_randomised",
+   "matched": [
+    "non-randomized",
+    "nrsi"
+   ]
+  },
+  "p70:CD015536": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015551": {
+   "design": "non_randomised",
+   "matched": [
+    "nrsis"
+   ]
+  },
+  "p70:CD015573": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015584": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015588": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015592": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015594": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015636": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015673": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015698": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015701": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015711": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015721": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015746": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015749": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015751": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015779": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015786": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015788": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015790": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015802": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015804": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015820": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015824": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015830": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015849": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015854": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015855": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-rcts"
+   ]
+  },
+  "p70:CD015875": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD015877": {
+   "design": "rct_quasi",
+   "matched": [
+    "quasi-randomised"
+   ]
+  },
+  "p70:CD015894": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015932": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD015968": {
+   "design": "rct_only",
+   "matched": []
+  },
+  "p70:CD016001": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016002": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016031": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016058": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016064": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016119": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016120": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016131": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016136": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016147": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016148": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016168": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016211": {
+   "design": "unknown",
+   "matched": []
+  },
+  "p70:CD016278": {
+   "design": "unknown",
+   "matched": []
+  }
+ }
+}

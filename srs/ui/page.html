@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthesis-RCT-Screen</title>
+<style>
+:root { --fg:#1b1f24; --muted:#59636e; --bg:#ffffff; --panel:#f5f7f9; --line:#d0d7de; --accent:#0b5cad;
+        --inc:#1a7f37; --exc:#b42318; --uns:#9a6700; --warn-bg:#fff4e5; --warn:#8a4b00; --bad-bg:#ffebe9; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+header { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+header h1 { font-size:17px; margin:0 12px 0 0; }
+header label { color:var(--muted); font-size:13px; }
+nav { display:flex; flex-wrap:wrap; gap:4px; padding:8px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+nav button { border:1px solid var(--line); background:var(--bg); padding:5px 10px; border-radius:6px; cursor:pointer; font-size:13px; }
+nav button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+main { padding:16px; max-width:1100px; margin:0 auto; }
+section { display:none; } section.on { display:block; }
+h2 { font-size:16px; margin:4px 0 12px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0; }
+input[type=text], input[type=number], textarea, select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+textarea { width:100%; min-height:54px; }
+.grid { display:grid; grid-template-columns: 140px 1fr; gap:8px 12px; align-items:start; }
+button.act { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+button.act:disabled { opacity:.45; cursor:not-allowed; }
+button.sec { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--bg); cursor:pointer; }
+.msg { padding:8px 10px; border-radius:6px; margin:8px 0; white-space:pre-wrap; }
+.msg.err { background:var(--bad-bg); color:var(--exc); }
+.msg.ok { background:#e9f7ef; color:var(--inc); }
+.warn { background:var(--warn-bg); color:var(--warn); padding:8px 10px; border-radius:6px; margin:6px 0; }
+.block { background:var(--bad-bg); color:var(--exc); padding:10px 12px; border-radius:6px; margin:6px 0; font-weight:600; }
+.muted { color:var(--muted); font-size:13px; }
+.bar { height:10px; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; max-width:500px; }
+.bar > div { height:100%; background:var(--accent); width:0; }
+.card { border:1px solid var(--line); border-radius:8px; padding:14px; margin:10px 0; }
+.card h3 { margin:0 0 6px; font-size:16px; }
+.abs { white-space:pre-wrap; margin:8px 0; }
+.missing { color:var(--exc); font-style:italic; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+td, th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+.tag { display:inline-block; padding:1px 6px; border-radius:10px; font-size:12px; border:1px solid var(--line); margin:0 4px 2px 0; }
+.r-HUMAN { color:var(--accent); } .r-EXCLUDE { color:var(--exc); }
+.lab-include { color:var(--inc); font-weight:600; } .lab-exclude { color:var(--exc); font-weight:600; } .lab-unsure { color:var(--uns); font-weight:600; }
+.qlist { max-height:260px; overflow:auto; border:1px solid var(--line); border-radius:6px; }
+.qlist div { padding:3px 8px; cursor:pointer; border-bottom:1px solid var(--panel); font-size:13px; }
+.qlist div.cur { background:#e7f0fb; }
+kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; font-size:12px; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Synthesis-RCT-Screen</h1>
+  <label>Your name (logged on every decision) <input type="text" id="who" size="18" autocomplete="off"></label>
+  <span class="muted" id="review"></span>
+</header>
+<div id="fake" class="block" style="display:none">FAKE DEMO PIPELINE: decisions come from a keyword stand-in, not a screening model.</div>
+<nav id="nav"></nav>
+<main>
+  <div id="flash"></div>
+
+  <section id="s-upload">
+    <h2>1. Upload records (RIS, PubMed .nbib, CSV/TSV)</h2>
+    <div class="row"><input type="file" id="upfile" accept=".ris,.nbib,.txt,.csv,.tsv"></div>
+    <div class="row"><label>Optional CSV column mapping <input type="text" id="upmap" size="44" placeholder="title=Heading; abstract=Body"></label></div>
+    <div class="row"><button class="act" id="upbtn">Import</button></div>
+    <div id="upinfo"></div>
+  </section>
+
+  <section id="s-criteria">
+    <h2>2. Eligibility criteria</h2>
+    <div class="grid" id="critform"></div>
+    <div class="row"><button class="act" id="critbtn">Save criteria</button></div>
+  </section>
+
+  <section id="s-run">
+    <h2>3. Run screening</h2>
+    <p class="muted">Machine layers only route records to EXCLUDE or to you. Nothing is included automatically.</p>
+    <div class="row"><button class="act" id="runbtn">Run</button></div>
+    <div class="bar"><div id="runbar"></div></div>
+    <div id="runinfo"></div>
+    <div id="cfginfo"></div>
+  </section>
+
+  <section id="s-adj">
+    <h2>4. Adjudicate every record routed to a human</h2>
+    <p class="muted"><kbd>i</kbd> include &nbsp; <kbd>e</kbd> exclude &nbsp; <kbd>u</kbd> unsure &nbsp; <kbd>j</kbd>/<kbd>k</kbd> next/previous &nbsp; <kbd>n</kbd> next undecided</p>
+    <div id="adjhead"></div>
+    <div id="adjcard"></div>
+    <div class="qlist" id="qlist"></div>
+  </section>
+
+  <section id="s-prior">
+    <h2>5. Previous reviews check</h2>
+    <p class="muted">Upload reference lists of earlier systematic reviews / meta-analyses on this question. Any screened record they cite is sent back to the queue (L4 recovery), even if it was excluded automatically.</p>
+    <div class="row"><input type="file" id="prfile" accept=".ris,.nbib,.txt,.csv,.tsv"><button class="act" id="prbtn">Check against this list</button></div>
+    <div id="prinfo"></div>
+    <div class="row"><button class="sec" id="prdone">Mark check complete</button>
+      <button class="sec" id="prskip">No previous reviews exist (not applicable)</button></div>
+  </section>
+
+  <section id="s-audit">
+    <h2>6. Optional: second-reviewer audit of automatic exclusions</h2>
+    <p class="muted">A different person screens a random sample of the automatically excluded records. Any include found blocks sign-off.</p>
+    <div class="row"><label>Sample size <input type="number" id="audn" value="20" min="1" style="width:90px"></label>
+      <button class="act" id="audstart">Draw sample (auditor = name above)</button></div>
+    <div id="audinfo"></div>
+    <div id="audlist"></div>
+  </section>
+
+  <section id="s-sign">
+    <h2>7. Sign-off</h2>
+    <div id="blockers"></div>
+    <div class="row"><label>Role <select id="role"><option value="reviewer">reviewer</option><option value="auditor">auditor</option></select></label>
+      <button class="act" id="signbtn">Sign off as the name above</button></div>
+    <div id="signlist"></div>
+  </section>
+
+  <section id="s-export">
+    <h2>8. Export</h2>
+    <div class="row"><button class="act" id="expbtn">Write export files</button></div>
+    <div id="explinks"></div>
+  </section>
+</main>
+<script>
+"use strict";
+var S = null, Q = [], qi = 0, AUD = null, TAB = "s-upload";
+var TABS = [["s-upload","1 Upload"],["s-criteria","2 Criteria"],["s-run","3 Run"],["s-adj","4 Adjudicate"],
+            ["s-prior","5 Previous reviews"],["s-audit","6 Audit"],["s-sign","7 Sign-off"],["s-export","8 Export"]];
+var CRIT = [["question","Review question"],["population","Population"],["intervention","Intervention"],
+            ["comparator","Comparator"],["outcomes","Outcomes"],["other","Other criteria"]];
+
+function $(id) { return document.getElementById(id); }
+// Every user-provided string goes through text nodes; markup is never built from strings.
+function el(tag, attrs) {
+  var e = document.createElement(tag), i, c;
+  if (attrs) { for (var k in attrs) { if (k === "cls") e.className = attrs[k]; else if (k === "on") { for (var ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); } else e.setAttribute(k, attrs[k]); } }
+  for (i = 2; i < arguments.length; i++) { c = arguments[i]; if (c === null || c === undefined) continue;
+    e.appendChild(typeof c === "object" ? c : document.createTextNode(String(c))); }
+  return e;
+}
+function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+function flash(text, ok) { var f = clear($("flash")); if (text) f.appendChild(el("div", {cls: "msg " + (ok ? "ok" : "err")}, text)); }
+function who() { return $("who").value.trim(); }
+try { $("who").value = localStorage.getItem("srs-ui-who") || ""; } catch (e) {}
+$("who").addEventListener("change", function () { try { localStorage.setItem("srs-ui-who", who()); } catch (e) {} });
+
+function api(path, body) {
+  var opt = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
+  return fetch(path, opt).then(function (r) {
+    return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.error ? j.error : ("HTTP " + r.status)); return j; });
+  });
+}
+function readB64(file) {
+  return new Promise(function (res, rej) {
+    var fr = new FileReader();
+    fr.onload = function () { var b = new Uint8Array(fr.result), s = "", i, CH = 0x8000;
+      for (i = 0; i < b.length; i += CH) s += String.fromCharCode.apply(null, b.subarray(i, i + CH));
+      res(btoa(s)); };
+    fr.onerror = function () { rej(fr.error); };
+    fr.readAsArrayBuffer(file);
+  });
+}
+
+function show(tab) {
+  TAB = tab;
+  TABS.forEach(function (t) { $(t[0]).className = t[0] === tab ? "on" : ""; });
+  renderNav();
+  if (tab === "s-adj") loadQueue();
+  if (tab === "s-audit") loadAudit();
+}
+function renderNav() {
+  var n = clear($("nav"));
+  TABS.forEach(function (t) { n.appendChild(el("button", {cls: t[0] === TAB ? "on" : "", on: {click: function () { show(t[0]); }}}, t[1])); });
+}
+
+function warnList(node, arr, more) {
+  (arr || []).slice(0, 30).forEach(function (w) { node.appendChild(el("div", {cls: "warn"}, w)); });
+  if (more && more > 30) node.appendChild(el("div", {cls: "muted"}, (more - 30) + " more warning(s) not shown"));
+}
+
+// which configuration produced (or will produce) the routes; every value via text nodes
+function renderConfig(ran, planned, isRun) {
+  var c = clear($("cfginfo")), pc = ran || planned;
+  if (!pc) return;
+  var box = el("div", {cls: "card"}, el("div", {}, isRun ? "Configuration that produced these routes" : "Configuration for the next run (L1 weights are hashed when the run starts)"));
+  function line(t) { box.appendChild(el("div", {cls: "muted"}, t)); }
+  line("config_sha256: " + pc.config_sha256);
+  if (pc.l1_weights) line("Gate 1 (L1_rct): RobotSearch weights " + pc.l1_weights.path + (pc.l1_weights.sha256 ? " sha256 " + pc.l1_weights.sha256 + " (" + pc.l1_weights.n_files + " files)" : "") + ", frozen threshold t1=" + pc.l1_threshold);
+  else line("Gate 1 (L1_rct): no RobotSearch weights - rules only, cannot exclude a record with an abstract");
+  if (pc.search_rct_filtered) line("Search was RCT-filtered: Gate 1 does not run (D3)");
+  if (pc.l2_config) line("Gate 2 (L2_pico): " + pc.l2_config.path + " sha256 " + pc.l2_config.sha256 + ", threshold_logit " + pc.l2_config.threshold_logit + ", band_floor_logit " + pc.l2_config.band_floor_logit + ", " + pc.l2_config.aggregation + " over " + (pc.l2_config.members || []).length + " members");
+  else line("Gate 2 (L2_pico): not configured (no --l2-config)");
+  var cb = pc.combine || {}, th = cb.thresholds || {}, bd = cb.uncertainty_bands || {};
+  Object.keys(th).sort().forEach(function (k) { line("Combiner " + k + ": threshold " + th[k] + ", uncertainty band " + bd[k]); });
+  if (cb.l3_mode) line("L3 mode: " + cb.l3_mode + ", budget " + cb.max_l3_records);
+  (pc.layers || []).forEach(function (x) {
+    box.appendChild(el("div", {cls: x.status === "failed" ? "block" : "muted"}, x.layer + ": " + x.status + (x.model ? " - " + x.model : "") + (x.reason ? " - " + x.reason : "") + (x.status === "failed" ? " - every record routed to a human" : "")));
+  });
+  c.appendChild(box);
+}
+
+function refresh() {
+  return api("/api/state").then(function (s) {
+    S = s;
+    $("fake").style.display = s.fake_pipeline ? "block" : "none";
+    $("review").textContent = s.upload ? ("review: " + s.review_id + " - " + s.upload.n + " records from " + s.upload.filename) : "no records yet";
+    var ui = clear($("upinfo"));
+    if (s.upload) { ui.appendChild(el("div", {cls: "msg ok"}, s.upload.n + " records imported from " + s.upload.filename)); warnList(ui, s.upload.warnings, s.upload.n_warnings); }
+    if (s.criteria && !document.activeElement.closest("#critform")) CRIT.concat([["design"]]).forEach(function (c) { var f = $("c-" + c[0]); if (f) f.value = s.criteria[c[0]] || ""; });
+    var r = s.run || {}, ri = clear($("runinfo"));
+    $("runbar").style.width = (r.total ? Math.round(100 * (r.done || 0) / r.total) : 0) + "%";
+    ri.appendChild(el("div", {}, "Status: " + r.status + (r.stage ? " (" + r.stage + ")" : "") + (r.total ? " - " + (r.done || 0) + " of " + r.total : "")));
+    if (r.error) ri.appendChild(el("div", {cls: "msg err"}, r.error));
+    if (r.pipeline) ri.appendChild(el("div", {cls: "muted"}, "Pipeline: " + r.pipeline));
+    renderConfig(r.pipeline_config, s.pipeline_config, !!r.pipeline_config);
+    warnList(ri, r.warnings);
+    if (s.counts) ri.appendChild(el("div", {}, "Routed to a human: " + s.counts.auto_HUMAN + " of " + s.counts.records + " - excluded automatically: " + s.counts.auto_EXCLUDE + " of " + s.counts.records));
+    $("runbtn").disabled = !(s.upload && s.criteria) || r.status === "running" || r.status === "done";
+    clear($("adjhead")).appendChild(el("div", {}, "Queue: " + s.queue_total + " records, " + s.queue_pending + " still undecided" + (s.escalated ? " (ESCALATED: all automatic exclusions included)" : "")));
+    var pi = clear($("prinfo"));
+    (s.prior.files || []).forEach(function (f) { pi.appendChild(el("div", {}, f.filename + ": " + f.n + " references, " + f.matches + " matched screened records")); });
+    if (s.prior.status) pi.appendChild(el("div", {cls: "msg ok"}, "Check " + s.prior.status + " by " + s.prior.by + " at " + s.prior.utc));
+    var b = clear($("blockers"));
+    if (s.blockers.length) s.blockers.forEach(function (x) { b.appendChild(el("div", {cls: "block"}, x)); });
+    else b.appendChild(el("div", {cls: "msg ok"}, "Nothing blocks sign-off."));
+    $("signbtn").disabled = s.blockers.length > 0;
+    var sl = clear($("signlist"));
+    s.signoffs.forEach(function (x) { sl.appendChild(el("div", {cls: "card"}, x.role + ": " + x.name + " at " + x.utc, el("div", {cls: "muted"}, x.what))); });
+    $("expbtn").disabled = !s.signoffs.some(function (x) { return x.role === "reviewer"; }) || s.blockers.length > 0;
+    var ai = clear($("audinfo"));
+    if (s.audit) {
+      ai.appendChild(el("div", {}, "Auditor " + s.audit.auditor + ": " + s.audit.done + " of " + s.audit.n + " reviewed from " + s.audit.population + " auto-excluded records (seed " + s.audit.seed + ")"));
+      if (s.audit.includes) {
+        ai.appendChild(el("div", {cls: "block"}, "AUDIT FOUND " + s.audit.includes + " INCLUDE(S) among automatic exclusions. Sign-off is blocked."));
+        if (!s.escalated) ai.appendChild(el("button", {cls: "act", on: {click: escalate}}, "Escalate: put every automatically excluded record in the queue"));
+      }
+    }
+    $("audstart").disabled = !!s.audit;
+    if (r.status === "running") setTimeout(refresh, 800);
+    return s;
+  }).catch(function (e) { flash(e.message); });
+}
+
+function buildCriteria() {
+  var f = $("critform");
+  CRIT.forEach(function (c) { f.appendChild(el("label", {"for": "c-" + c[0]}, c[1])); f.appendChild(el("textarea", {id: "c-" + c[0]})); });
+  f.appendChild(el("label", {"for": "c-design"}, "Study design"));
+  var sel = el("select", {id: "c-design"}, el("option", {value: "RCT"}, "Randomised trials only"),
+               el("option", {value: "RCT+quasi"}, "Randomised + quasi-randomised"), el("option", {value: "any"}, "Any design"));
+  f.appendChild(sel);
+}
+
+$("upbtn").addEventListener("click", function () {
+  var f = $("upfile").files[0]; if (!f) return flash("choose a file first");
+  readB64(f).then(function (b) { return api("/api/upload", {filename: f.name, data_b64: b, mapping: $("upmap").value}); })
+    .then(function (u) { flash(u.n + " records imported", true); refresh(); }).catch(function (e) { flash(e.message); });
+});
+$("critbtn").addEventListener("click", function () {
+  var body = {design: $("c-design").value};
+  CRIT.forEach(function (c) { body[c[0]] = $("c-" + c[0]).value; });
+  api("/api/criteria", body).then(function () { flash("criteria saved", true); refresh(); }).catch(function (e) { flash(e.message); });
+});
+$("runbtn").addEventListener("click", function () {
+  api("/api/run", {}).then(function () { flash("screening started", true); refresh(); }).catch(function (e) { flash(e.message); });
+});
+
+function loadQueue() {
+  return api("/api/queue").then(function (q) { Q = q; if (qi >= Q.length) qi = 0; renderQueue(); }).catch(function (e) { flash(e.message); });
+}
+function layerTable(layers) {
+  var t = el("table", {}, el("tr", {}, el("th", {}, "Layer"), el("th", {}, "Route"), el("th", {}, "Score"), el("th", {}, "Reason"), el("th", {}, "Flags"), el("th", {}, "Model")));
+  layers.forEach(function (d) {
+    var fl = el("td", {}); (d.flags || []).forEach(function (x) { fl.appendChild(el("span", {cls: "tag"}, x)); });
+    t.appendChild(el("tr", {}, el("td", {}, d.layer), el("td", {cls: "r-" + d.route}, d.route),
+      el("td", {}, d.score === null || d.score === undefined ? "" : Number(d.score).toFixed(3)), el("td", {}, d.reason), fl, el("td", {cls: "muted"}, d.model)));
+  });
+  return t;
+}
+function recordCard(it, extra) {
+  var c = el("div", {cls: "card"});
+  c.appendChild(el("h3", {}, it.title || "(no title)"));
+  c.appendChild(el("div", {cls: "muted"}, [it.journal, it.year, it.doi ? "doi:" + it.doi : null, it.pmid ? "PMID " + it.pmid : null, "id " + it.record_id].filter(Boolean).join(" | ")));
+  c.appendChild(it.abstract ? el("div", {cls: "abs"}, it.abstract) : el("div", {cls: "abs missing"}, "No abstract available."));
+  if (extra) c.appendChild(extra);
+  c.appendChild(layerTable(it.layers));
+  return c;
+}
+function renderQueue() {
+  var card = clear($("adjcard")), list = clear($("qlist"));
+  if (!Q.length) { card.appendChild(el("div", {cls: "muted"}, S && S.run.status === "done" ? "Nothing in the queue." : "Run screening first.")); return; }
+  var it = Q[qi];
+  var info = el("div", {cls: "row"}, el("span", {}, "Record " + (qi + 1) + " of " + Q.length));
+  if (it.recovered) info.appendChild(el("span", {cls: "tag"}, "cited by a previous review"));
+  if (it.escalated_from_exclude) info.appendChild(el("span", {cls: "tag"}, "auto-excluded (escalated)"));
+  info.appendChild(el("span", {cls: it.adjudication ? "lab-" + it.adjudication : "muted"}, it.adjudication ? ("decided: " + it.adjudication + " by " + it.adjudicated_by) : "undecided"));
+  var btns = el("div", {cls: "row"},
+    el("button", {cls: "act", on: {click: function () { decide("include"); }}}, "Include (i)"),
+    el("button", {cls: "act", on: {click: function () { decide("exclude"); }}}, "Exclude (e)"),
+    el("button", {cls: "act", on: {click: function () { decide("unsure"); }}}, "Unsure (u)"),
+    el("input", {type: "text", id: "note", size: "36", placeholder: "optional note"}));
+  card.appendChild(recordCard(it, el("div", {}, info, btns)));
+  Q.forEach(function (x, i) {
+    list.appendChild(el("div", {cls: i === qi ? "cur" : "", on: {click: function () { qi = i; renderQueue(); }}},
+      (x.adjudication ? "[" + x.adjudication + "] " : "[ ] ") + (x.title || "(no title)")));
+  });
+}
+function decide(label) {
+  var it = Q[qi]; if (!it) return;
+  if (!who()) return flash("enter your name at the top first");
+  var note = $("note") ? $("note").value : "";
+  api("/api/adjudicate", {record_id: it.record_id, label: label, actor: who(), note: note}).then(function () {
+    it.adjudication = label; it.adjudicated_by = who(); flash("");
+    var nx = nextUndecided(); qi = nx < 0 ? qi : nx; renderQueue(); refresh();
+  }).catch(function (e) { flash(e.message); });
+}
+function nextUndecided() {
+  for (var k = 1; k <= Q.length; k++) { var j = (qi + k) % Q.length; if (!Q[j].adjudication) return j; }
+  return -1;
+}
+document.addEventListener("keydown", function (ev) {
+  var t = ev.target.tagName; if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (TAB !== "s-adj" || !Q.length) return;
+  var k = ev.key.toLowerCase();
+  if (k === "i") decide("include"); else if (k === "e") decide("exclude"); else if (k === "u") decide("unsure");
+  else if (k === "j" || k === "arrowdown") { qi = Math.min(Q.length - 1, qi + 1); renderQueue(); }
+  else if (k === "k" || k === "arrowup") { qi = Math.max(0, qi - 1); renderQueue(); }
+  else if (k === "n") { var nx = nextUndecided(); if (nx >= 0) { qi = nx; renderQueue(); } }
+  else return;
+  ev.preventDefault();
+});
+
+$("prbtn").addEventListener("click", function () {
+  var f = $("prfile").files[0]; if (!f) return flash("choose a reference list first");
+  readB64(f).then(function (b) { return api("/api/prior", {filename: f.name, data_b64: b}); }).then(function (r) {
+    var moved = r.matched.filter(function (m) { return m.was_auto_excluded; }).length;
+    flash(r.n_refs + " references read; " + r.matched.length + " screened records matched; " + moved + " automatic exclusion(s) sent back to the queue", true);
+    refresh();
+  }).catch(function (e) { flash(e.message); });
+});
+function finishPrior(skipped) {
+  if (!who()) return flash("enter your name at the top first");
+  api("/api/prior/finish", {actor: who(), skipped: skipped}).then(function () { refresh(); }).catch(function (e) { flash(e.message); });
+}
+$("prdone").addEventListener("click", function () { finishPrior(false); });
+$("prskip").addEventListener("click", function () { finishPrior(true); });
+
+function loadAudit() {
+  return api("/api/audit").then(function (a) {
+    AUD = a; var L = clear($("audlist"));
+    if (!a) return;
+    a.items.forEach(function (it) {
+      var lab = el("span", {cls: it.audit ? "lab-" + it.audit : "muted"}, it.audit ? "audit: " + it.audit : "not yet audited");
+      var row = el("div", {cls: "row"}, lab,
+        el("button", {cls: "sec", on: {click: function () { auditDecide(it.record_id, "include"); }}}, "Include"),
+        el("button", {cls: "sec", on: {click: function () { auditDecide(it.record_id, "exclude"); }}}, "Exclude"),
+        el("button", {cls: "sec", on: {click: function () { auditDecide(it.record_id, "unsure"); }}}, "Unsure"));
+      L.appendChild(recordCard(it, row));
+    });
+  }).catch(function (e) { flash(e.message); });
+}
+$("audstart").addEventListener("click", function () {
+  if (!who()) return flash("enter the auditor's name at the top first");
+  api("/api/audit/start", {auditor: who(), n: parseInt($("audn").value, 10) || 20}).then(function () { refresh(); loadAudit(); }).catch(function (e) { flash(e.message); });
+});
+function auditDecide(rid, label) {
+  api("/api/audit/decide", {record_id: rid, label: label, actor: who()}).then(function () { refresh(); loadAudit(); }).catch(function (e) { flash(e.message); });
+}
+function escalate() {
+  if (!who()) return flash("enter your name at the top first");
+  api("/api/escalate", {actor: who()}).then(function () { refresh(); show("s-adj"); }).catch(function (e) { flash(e.message); });
+}
+$("signbtn").addEventListener("click", function () {
+  if (!who()) return flash("enter your name at the top first");
+  api("/api/signoff", {name: who(), role: $("role").value}).then(function () { flash("signed off", true); refresh(); }).catch(function (e) { flash(e.message); });
+});
+$("expbtn").addEventListener("click", function () {
+  api("/api/export", {}).then(function (r) {
+    var L = clear($("explinks"));
+    L.appendChild(el("div", {cls: "msg ok"}, "Files written to " + r.dir));
+    [["csv","Screened dataset (CSV)"],["ris","Screened dataset (RIS)"],["log","Decision log (JSONL)"],["declaration","AI-use declaration (Markdown)"],["signoffs","Sign-offs (JSON)"]].forEach(function (x) {
+      L.appendChild(el("div", {}, el("a", {href: "/api/export/" + x[0]}, x[1])));
+    });
+  }).catch(function (e) { flash(e.message); });
+});
+
+buildCriteria(); renderNav(); show("s-upload"); refresh();
+</script>
+</body>
+</html>

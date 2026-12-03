@@ -1,0 +1,78 @@
+# Synthesis-RCT-Screen evaluation protocol (machine-readable).
+# RULE: this file and PROTOCOL.md are committed, and the commit SHA recorded in
+# protocol/PROTOCOL_SHA.txt, BEFORE any test-split result exists. Any later change
+# to splits, metrics or thresholds requires a new protocol version and a new SHA,
+# and results produced under an older SHA must say so.
+protocol_version: "0.2.0"   # amendment: protocol/AMENDMENT_v0.2.md (v0.1.0 rules hold unless amended)
+seed: 20261201
+split_salt: "srs-2026-12-01"
+
+labels:
+  # SYNERGY label_included = final inclusion after full-text review.
+  # Abstract-screening recall is measured against it (standard practice; it is
+  # conservative, because some abstract-stage includes are later excluded).
+  positive: label_included == 1
+  negative: label_included == 0
+
+splits:
+  unit: review                # never split records of one review across splits
+  synergy:
+    rule: >
+      Sort SYNERGY dataset names; score = sha256(split_salt + ':' + name) as hex.
+      The 6 lowest scores -> calibration; all others -> test.
+    n_calibration: 6
+    realised_list: protocol/splits_synergy.json   # written by srs.bench.splits, committed before any test run
+  training_corpora:            # e.g. Chan et al. corpus
+    rule: >
+      Per review id: score = int(sha256(split_salt + ':' + corpus + ':' + review_id)[:8], 16) / 2**32.
+      score < 0.80 -> train; < 0.90 -> validation; else -> internal_test.
+    leakage_exclusion: >
+      Any training/validation record whose DOI, PMID or OpenAlex id appears in a
+      SYNERGY test review is dropped from training, and any training review whose
+      topic duplicates a SYNERGY test review (same included-study set overlap > 0)
+      is dropped entirely. Counts dropped are reported.
+
+primary_test_population:
+  # The system is an RCT screener. A review that also includes non-randomised
+  # designs is out of scope for L1 (RCT filter) by construction.
+  rule: >
+    SYNERGY test reviews whose published eligibility criteria restrict study
+    design to randomised trials. Classification is recorded in
+    protocol/synergy_review_designs.csv from the review's published methods,
+    BEFORE any model output on the test split is generated, and committed.
+  secondary: all SYNERGY test reviews with L1 disabled (PICO eligibility only).
+
+decision_semantics:
+  routes: [EXCLUDE, HUMAN]       # INCLUDE is never automatic: anything not excluded goes to a human
+  fail_closed: >
+    A record with no decision, a malformed decision, a missing abstract, model
+    disagreement, uncertainty above threshold, or any recovery flag is routed to
+    HUMAN. The benchmark counts records lacking a decision as HUMAN and reports
+    how many there were.
+
+metrics:
+  per_review:
+    - recall: included records routed HUMAN / included records
+    - specificity: non-included records routed EXCLUDE / non-included records
+    - manual_fraction: records routed HUMAN / all records
+    - wss_at_recall: (TN + FN)/N - (1 - recall)
+  pooled:
+    - recall_pooled: sum over reviews, with exact one-sided 95% lower bound (Clopper-Pearson)
+    - recall_cluster_ci: 95% percentile CI from review-level cluster bootstrap, 2000 resamples, seed above
+  summary: median and IQR across reviews for each per_review metric; n of N always reported
+
+thresholds:
+  calibration: >
+    Operating thresholds are chosen on calibration data only (SYNERGY calibration
+    reviews + training-corpus validation split) to reach the recall target on
+    calibration; they are then frozen and recorded with a SHA before the test run.
+  targets:
+    prototype: {recall: 0.99, specificity_min: 0.90, specificity_goal: 0.95}
+    ultimate:  {recall: 0.998, specificity: 0.995}
+  baseline: "UNVERIFIED (AMENDMENT_v0.2 section 6): no external baseline is quoted until its primary source is fetched"
+  v0_2_primary: {recall: 0.99, specificity_aim: [0.65, 0.75], report: [pooled, worst_case_review, small_stratum_5_15, landmark_misses]}
+
+evidence_rules:
+  - Report n of N with N named. Any 100% is reported as a defect to investigate, never as a headline.
+  - Zero misses in n included records gives a one-sided 95% lower recall bound of 0.05**(1/n); 99.8% needs n >= 1497.
+  - Within-review clustering means the pooled bound is optimistic; the cluster bootstrap CI is co-primary.

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision",
+  "description": "Decision(review_id: 'str', record_id: 'str', layer: 'str', route: 'str', score: 'Optional[float]' = None, reason: 'str' = '', flags: 'list' = <factory>, model: 'str' = '', protocol_sha: 'str' = '', created_utc: 'str' = '', actor: 'str' = '')",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "record_id",
+    "layer",
+    "route"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "L1_rct",
+        "L2_pico",
+        "L3_llm",
+        "L4_recovery",
+        "COMBINE",
+        "HUMAN"
+      ]
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "EXCLUDE",
+        "HUMAN"
+      ]
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "model": {
+      "type": "string"
+    },
+    "protocol_sha": {
+      "type": "string"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    }
+  }
+}

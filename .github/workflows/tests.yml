@@ -1,0 +1,30 @@
+name: tests
+# Runs the offline test suite on the PRIVATE repo. No data, model weights or Cochrane text
+# are involved: every test uses synthetic fixtures; network-dependent tests are skipped.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install pyyaml numpy scikit-learn scipy pytest "transformers>=4.49" onnx onnxruntime h5py
+      - name: Run tests
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python -m pytest -q -p no:cacheprovider

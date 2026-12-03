@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record",
+  "description": "Record(review_id: 'str', record_id: 'str', title: 'str' = '', abstract: 'Optional[str]' = None, year: 'Optional[int]' = None, doi: 'Optional[str]' = None, pmid: 'Optional[str]' = None, openalex_id: 'Optional[str]' = None, journal: 'Optional[str]' = None, pub_types: 'list' = <factory>, mesh: 'list' = <factory>, source: 'str' = '', label: 'Optional[int]' = None)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "record_id"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "abstract": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "doi": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pmid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "openalex_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "journal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pub_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mesh": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "label": {
+      "enum": [
+        0,
+        1,
+        null
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "salt": "srs-2026-12-01",
+  "n_total": 26,
+  "calibration": [
+    "Jeyaraman_2020",
+    "Oud_2018",
+    "Walker_2018",
+    "Wolters_2018",
+    "van_Dis_2020",
+    "van_der_Waal_2022"
+  ],
+  "test": [
+    "Appenzeller-Herzog_2019",
+    "Bos_2018",
+    "Brouwer_2019",
+    "Chou_2003",
+    "Chou_2004",
+    "Donners_2021",
+    "Hall_2012",
+    "Leenaars_2019",
+    "Leenaars_2020",
+    "Meijboom_2021",
+    "Menon_2022",
+    "Moran_2021",
+    "Muthu_2021",
+    "Nelson_2002",
+    "Radjenovic_2013",
+    "Sep_2021",
+    "Smid_2020",
+    "Wassenaar_2017",
+    "van_de_Schoot_2018",
+    "van_der_Valk_2021"
+  ]
+}
